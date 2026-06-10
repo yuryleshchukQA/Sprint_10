@@ -1,0 +1,1 @@
+{"uuid": "76242cd7-4cd8-4a18-9063-3a2107da9a76", "children": ["3b2bff8e-ac18-427a-824d-95fbcbdd8577"], "befores": [{"name": "taxi_search_window", "status": "passed", "steps": [{"name": "Дождаться окна поиска машины", "status": "passed", "start": 1781106411422, "stop": 1781106411458}], "start": 1781106411421, "stop": 1781106411458}], "start": 1781106411421, "stop": 1781106411476}
