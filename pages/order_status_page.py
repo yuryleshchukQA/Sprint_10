@@ -72,6 +72,11 @@ class OrderStatusPage(BasePage):
         elements = self.find_elements(OrderStatusPageLocators.ORDER_DETAILS_CANCEL_BUTTON)
         return bool(elements) and self.is_element_displayed(elements[0])
 
+    @allure.step("Окно заказа отображается")
+    def is_order_modal_displayed(self) -> bool:
+        elements = self.find_elements(OrderStatusPageLocators.ORDER_MODAL)
+        return bool(elements) and self.is_element_displayed(elements[0])
+
     @allure.step("Закрыть окно заказа кнопкой «Отменить»")
     def close_order(self) -> None:
         self.click(OrderStatusPageLocators.ORDER_CLOSE_BUTTON)

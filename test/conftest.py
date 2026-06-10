@@ -60,8 +60,73 @@ def route_with_same_addresses(open_main_page):
 
 
 @pytest.fixture
+def fast_route_mode(route_with_different_addresses):
+    return RouteSetup.prepare_fast_route_mode(route_with_different_addresses)
+
+
+@pytest.fixture
+def optimal_route_mode(route_with_different_addresses):
+    return RouteSetup.prepare_optimal_route_mode(route_with_different_addresses)
+
+
+@pytest.fixture
+def compared_route_modes(route_with_different_addresses):
+    return RouteSetup.prepare_compared_route_modes(route_with_different_addresses)
+
+
+@pytest.fixture
+def custom_route_mode(route_with_different_addresses):
+    return RouteSetup.prepare_custom_route_mode(route_with_different_addresses)
+
+
+@pytest.fixture
+def custom_route_with_car(route_with_different_addresses):
+    return RouteSetup.prepare_custom_route_with_car(route_with_different_addresses)
+
+
+@pytest.fixture
+def custom_route_with_drive(route_with_different_addresses):
+    return RouteSetup.prepare_custom_route_with_drive(route_with_different_addresses)
+
+
+@pytest.fixture
 def taxi_order_form(route_with_different_addresses):
     return RouteSetup.prepare_taxi_order_form(route_with_different_addresses)
+
+
+@pytest.fixture
+def submitted_taxi_order(route_with_different_addresses):
+    return RouteSetup.prepare_submitted_taxi_order(route_with_different_addresses)
+
+
+@pytest.fixture
+def taxi_search_window(submitted_taxi_order):
+    pages, _ = submitted_taxi_order
+    pages.order_status.wait_search_window_visible()
+    return pages
+
+
+@pytest.fixture
+def taxi_completed_order(submitted_taxi_order):
+    pages, _ = submitted_taxi_order
+    pages.order_status.wait_search_window_visible()
+    pages.order_status.wait_completed_order_visible()
+    return pages
+
+
+@pytest.fixture
+def taxi_order_details(taxi_completed_order):
+    taxi_completed_order.order_status.open_details()
+    return taxi_completed_order
+
+
+@pytest.fixture
+def taxi_order_details_with_price(submitted_taxi_order):
+    pages, selected_price = submitted_taxi_order
+    pages.order_status.wait_search_window_visible()
+    pages.order_status.wait_completed_order_visible()
+    pages.order_status.open_details()
+    return pages, selected_price
 
 
 def pytest_addoption(parser):
